@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import {
   clearHighlightedVideosOnPage,
@@ -8,6 +8,13 @@ import {
   setPlaybackSpeedOnPage,
 } from './pageScripts';
 import './popup.css';
+import { Button } from '@cake/react';
+import { Field } from '@cake/field';
+import { ColorInput } from '@cake/color-input';
+import { SliderStepper } from '../components/slider-stepper';
+import { Fieldset } from '@cake/fieldset';
+import { RadioGroup, Radio } from '@cake/radio';
+
 
 interface AppProps {
   videoCount: number;
@@ -29,7 +36,11 @@ export function App({
     initialBackgroundColor
   );
 
-  const handleVideoSelect = (videoId: number) => {
+  const handleVideoSelect = (videoId: number | null) => {
+    if (videoId === null) {
+      handleClearOutline();
+      return;
+    }
     setSelectedVideoId(videoId);
     highlightVideoOnPage(videoId);
   };
@@ -78,80 +89,61 @@ export function App({
 
   return (
     <div id="videosAvailable">
-      <fieldset id="videosList" disabled={!hasBody}>
-        <legend>Replace the page with</legend>
-        <div id="radioGroup">
-          {Array.from({ length: videoCount }, (_, videoId) => (
-            <Fragment key={videoId}>
-              <input
-                type="radio"
-                id={`videoId${videoId}`}
-                name="videoRadios"
-                value={videoId}
-                checked={selectedVideoId === videoId}
-                onChange={() => handleVideoSelect(videoId)}
-              />
-              <label htmlFor={`videoId${videoId}`}>{`video ${videoId + 1}`}</label>
-            </Fragment>
-          ))}
-        </div>
-      </fieldset>
-
+      <Field.Root>
+        <Fieldset.Root>
+          <Fieldset.Legend>Video selection</Fieldset.Legend>
+          <RadioGroup
+            value={selectedVideoId}
+            onValueChange={(value) => handleVideoSelect(value)}
+          >
+            {Array.from({ length: videoCount }, (_, videoId) => (
+              <Field.Item key={videoId}>
+                <Radio value={videoId}>{`video ${videoId + 1}`}</Radio>
+              </Field.Item>
+            ))}
+          </RadioGroup>
+        </Fieldset.Root>
+        <Field.Description>Choose which video to replace the page with.</Field.Description>
+      </Field.Root>
       <div className="actions">
         <div className="buttons">
-          <button
+          <Button
             id="clearBtn"
             type="button"
-            className="clear btn"
             onClick={handleClearOutline}
+            variant="neutral"
+            size="sm"
           >
             Clear outline
-          </button>
-          <button
+          </Button>
+          <Button
             id="submitBtn"
             type="button"
-            className="submit btn"
             disabled={!hasBody || selectedVideoId === null}
             onClick={handleSubmitVideo}
+            variant="primary"
+            size="sm"
           >
             Select video
-          </button>
+          </Button>
         </div>
-
-        <div className="playback">
-          <label htmlFor="playbackRange">Playback speed</label>
-          <div id="controls" className="controls">
-            <input
-              id="playbackRange"
-              type="range"
-              min={0.1}
-              max={2}
-              step={0.1}
-              value={playbackSpeed}
-              onChange={handlePlaybackSpeedChange}
-            />
-            <input
-              id="playbackNumber"
-              type="number"
-              min={0.1}
-              max={2}
-              step={0.1}
-              value={playbackSpeed}
-              onChange={handlePlaybackSpeedChange}
-            />
-          </div>
-
-          <div className="backgroundColor">
-            <label htmlFor="changeColor">Background colour</label>
-            <input
-              id="changeColor"
-              type="color"
-              value={backgroundColor}
-              style={{ backgroundColor }}
-              onChange={handleColorChange}
-            />
-          </div>
+        <div>
+          <SliderStepper
+            label="Playback speed"
+            value={playbackSpeed}
+            onChange={handlePlaybackSpeedChange}
+            min={0.1}
+            max={2}
+            step={0.1}
+          />
         </div>
+        <Field.Root>
+          <Field.Label>Background colour</Field.Label>
+          <ColorInput
+            id="changeColor"
+            value={backgroundColor}
+            onChange={handleColorChange} />
+        </Field.Root>
       </div>
     </div>
   );

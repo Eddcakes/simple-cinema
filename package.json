@@ -10,6 +10,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@cake/color-input": "0.1.0-preview.20261129142856",
+    "@cake/field": "0.1.0-preview.20261129142856",
+    "@cake/fieldset": "0.1.0-preview.20261129142856",
+    "@cake/number-field": "0.1.0-preview.20261129142856",
+    "@cake/radio": "0.1.0-preview.20261129142856",
+    "@cake/react": "0.1.0-preview.20261129142856",
+    "@cake/slider": "0.1.0-preview.20261129142856",
+    "@cake/theme": "0.1.0-preview.20261129142856",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
