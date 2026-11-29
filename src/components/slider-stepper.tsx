@@ -8,7 +8,7 @@ import { useId } from "react";
 interface SliderStepperProps {
     label: string;
     value: number;
-    onChange: any;
+    onChange: (value: number) => void;
     min: number;
     max: number;
     step: number;
@@ -28,7 +28,7 @@ export function SliderStepper({ label, value, onChange, min, max, step }: Slider
                     max={max}
                     step={step}
                     value={value}
-                    onChange={onChange}
+                    onValueChange={onChange}
                     aria-labelledby={labelId}
                 />
                 <NumberField
@@ -38,35 +38,13 @@ export function SliderStepper({ label, value, onChange, min, max, step }: Slider
                     max={max}
                     step={step}
                     value={value}
-                    onValueChange={onChange}
+                    onValueChange={(nextValue) => {
+                        if (nextValue !== null) {
+                            onChange(nextValue);
+                        }
+                    }}
                 />
             </div>
         </Fieldset.Root>
     )
 }
-
-/* 
-<Label htmlFor="playbackRange">Playback speed</Label>
-          <div id="controls" className="controls">
-            <Slider
-              id="playbackRange"
-              type="range"
-              min={0.1}
-              max={2}
-              step={0.1}
-              value={playbackSpeed}
-              onChange={handlePlaybackSpeedChange}
-            />
-          </div>
-
-          <div className="backgroundColor">
-            <label htmlFor="changeColor">Background colour</label>
-            <input
-              id="changeColor"
-              type="color"
-              value={backgroundColor}
-              style={{ backgroundColor }}
-              onChange={handleColorChange}
-            />
-          </div>
-*/

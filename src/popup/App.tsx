@@ -61,8 +61,7 @@ export function App({
     }
   };
 
-  const handlePlaybackSpeedChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const nextSpeed = Number(event.target.value);
+  const handlePlaybackSpeedChange = (nextSpeed: number) => {
     if (Number.isNaN(nextSpeed) || nextSpeed <= 0) {
       return;
     }
