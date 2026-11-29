@@ -1,0 +1,6 @@
+.slider-stepper {
+    display: grid;
+    /* gridemplateColumns: `minmax(0, 1fr) ${resolvedWidth}px`; */
+    gap: var(--spacing);
+    align-items: center;
+}

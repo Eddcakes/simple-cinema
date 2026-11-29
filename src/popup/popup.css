@@ -1,0 +1,27 @@
+:root {
+  --spacing: 0.5em;
+  --primary-color: rgb(46, 118, 255);
+  --dark-color: rgb(32, 82, 178);
+  --secondary-color: rgb(32, 82, 178);
+  --light-color: white;
+}
+
+body {
+  height: auto;
+  width: 280px;
+  padding: var(--spacing);
+  font: 0.8rem 'Fira Sans', sans-serif;
+}
+
+.actions,
+.playback,
+.backgroundColor {
+  display: grid;
+  gap: var(--spacing);
+}
+
+.actions .buttons {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--spacing);
+}
